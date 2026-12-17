@@ -1,18 +1,55 @@
-## Getting Started
+# Banker's Algorithm
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A Java console application that demonstrates the Banker's Algorithm for deadlock avoidance. It checks whether a resource allocation state is safe and evaluates resource requests before applying them.
 
-## Folder Structure
+## Features
 
-The workspace contains two folders by default, where:
+- Start with the classic five-process, three-resource example or enter a system state manually.
+- Display the Allocation, Maximum, and Need matrices, along with currently Available resources.
+- Check for a safe sequence of processes.
+- Request resources for a process. A request is granted only if it does not exceed that process's remaining need or the available resources, and the resulting state is safe.
+- Keep the system unchanged when a request is invalid or would make the state unsafe.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+The Need matrix is calculated as `Maximum - Allocation`. Processes and resource types are numbered from zero (for example, `P0` and `R0`).
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+## Requirements
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+- JDK with `javac` and `java` available on your `PATH`
+- No external libraries or build tool required
 
-## Dependency Management
+## Build and run
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+From the repository root, in PowerShell:
+
+```powershell
+$javaFiles = Get-ChildItem -Path src, test -Recurse -Filter *.java | ForEach-Object FullName
+javac -d bin $javaFiles
+java -cp bin App
+```
+
+At startup, choose the saved example or enter the process count, resource type count, Allocation matrix, Maximum matrix, and Available vector. For the saved example, enter the Available vector when prompted; the classic example uses `3 3 2`.
+
+The interactive menu lets you request resources, display the current state and safety result again, or exit.
+
+## Run tests
+
+Compile the application and test sources with the build command above, then run:
+
+```powershell
+java -cp bin BankersAlgorithmTest
+```
+
+The test program checks safe and unsafe states, accepted and denied requests, invalid requests, and whether accepted or denied requests update the system correctly. It prints `All Banker's Algorithm tests passed.` when all checks pass.
+
+## Project layout
+
+```text
+src/
+  App.java                         Console application entry point and menu
+  algorithm/BankersAlgorithm.java  Safety checks and resource request handling
+  input/InputHandler.java          Interactive input and validation
+  model/                           System state and result models
+  output/OutputHandler.java        State, safety, and request display
+test/
+  BankersAlgorithmTest.java        Standalone test program
+```
